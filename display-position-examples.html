@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Display & Position Examples</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      color: #222;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid #d0d7e2;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      z-index: 5;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    main {
+      padding: 100px 18px 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: white;
+      border: 1px solid #d0d7e2;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+
+    .example-box {
+      background: #e8f0ff;
+      border: 1px solid #aac4ff;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .inline-demo span {
+      display: inline;
+      background: #fff3cd;
+      padding: 6px 10px;
+      margin-right: 4px;
+      border: 1px solid #f1d18b;
+      border-radius: 6px;
+    }
+
+    .inline-block-demo span {
+      display: inline-block;
+      width: 110px;
+      padding: 10px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      background: #d1f8e7;
+      border: 1px solid #8ce2b3;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .flex-demo {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .flex-demo div {
+      flex: 1;
+      min-width: 100px;
+      background: #f3f7ff;
+      border: 1px solid #a8c4ff;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .grid-demo div {
+      background: #fff6f0;
+      border: 1px solid #f2c2a4;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .image-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .image-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ff5c5c;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .spacer {
+      height: 500px;
+      background: #eef4fa;
+      border: 1px dashed #b8c8d7;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5a6d7d;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CSS Display + Position Examples</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. display: block</h2>
+      <p>Block elements take the full width and start on a new line.</p>
+      <div class="example-box">Block item 1</div>
+      <div class="example-box">Block item 2</div>
+    </section>
+
+    <section>
+      <h2>2. display: inline</h2>
+      <p>Inline elements stay in the same line and only use the space they need.</p>
+      <div class="inline-demo">
+        <span>Inline A</span>
+        <span>Inline B</span>
+        <span>Inline C</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. display: inline-block</h2>
+      <p>Inline-block items sit in one line but can have width and height.</p>
+      <div class="inline-block-demo">
+        <span>Box A</span>
+        <span>Box B</span>
+        <span>Box C</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. display: flex</h2>
+      <p>Flex items line up in a row and share the available space.</p>
+      <div class="flex-demo">
+        <div>Flex 1</div>
+        <div>Flex 2</div>
+        <div>Flex 3</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. display: grid</h2>
+      <p>Grid places items into columns and rows.</p>
+      <div class="grid-demo">
+        <div>Grid 1</div>
+        <div>Grid 2</div>
+        <div>Grid 3</div>
+        <div>Grid 4</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Badge on an image</h2>
+      <p>Use <code>position: relative</code> on the wrapper, then <code>position: absolute</code> on the badge.</p>
+      <div class="image-box">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Scenic photo example" />
+        <div class="badge">NEW</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Fixed navbar</h2>
+      <p>The navbar stays at the top when you scroll because it uses <code>position: fixed</code>.</p>
+      <div class="spacer">Scroll down to see the header stay fixed</div>
+    </section>
+  </main>
+</body>
+</html>
